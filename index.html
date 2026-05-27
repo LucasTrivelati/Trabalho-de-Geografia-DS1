@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda 2030 & IDSC-BR</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #000;
+  color: #e8f0ff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,229,255,0.12);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: #00e5ff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #7a90b8;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #00e5ff;
+  transition:0.3s;
+  scale:1.03;
+  text-shadow:2px 2px 4px #00e5ff;
+}
+
+.topo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 4rem;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,229,255,0.06) 0%, transparent 70%);
+}
+
+.topo-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #00e5ff;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  animation: sobe 0.8s ease 0.2s both;
+}
+
+.topo h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 14vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.2rem;
+  animation: sobe 0.8s ease 0.4s both;
+}
+
+.topo h1 span {
+  display:block;
+  background: linear-gradient(135deg, #00e5ff, #7b61ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color:transparent;
+  background-clip: text;
+  
+}
+
+.topo-desc {
+  max-width: 480px;
+  color: #7a90b8;
+  font-size: 0.92rem;
+  margin-bottom: 2.5rem;
+  animation: sobe 0.8s ease 0.6s both;
+}
+
+.topo-nums {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+  animation: sobe 0.8s ease 0.8s both;
+  width: 100%;
+  max-width: 380px;
+}
+
+.num-item {
+  text-align: center;
+  transition:0.3s;
+  border-radius:10px
+  align-items:center
+  
+  }
+  
+  .num-item:hover{
+      transition:0.3s;
+      scale:1.03;
+     
+      border-radius:10px;
+      align-itens:center;
+      animation: clique 0.2s ease 0.1s both;
+  }
+
+.num-grande {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: #00e5ff;
+  display: block;
+  line-height: 1;
+}
+
+.num-label {
+  font-size: 0.68rem;
+  color: #7a90b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@keyframes sobe {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clique {
+  0% { transition:0.3s; background-color:rgba(200, 200, 255, 0.8); box-shadow: 0px 0px 4px rgba(160, 160, 180, 1);
+      border: 3px solid rgba(160, 160, 180, 0.8);}
+  100%   { transition:0.3s; backgrond-color:black; } 
+}
+
+.divisor {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.12), transparent);
+}
+
+.secao {
+  padding: 4rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sec-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #00e5ff;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.txt-apag {
+  color: #7a90b8;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.txt-apag strong {
+  color: #e8f0ff;
+  transition:0.3s;
+}
+
+.txt-apag strong:hover {
+  color: purple;
+  text-shadow:0px 0px 3px rgba(230, 30, 230, 0.7);
+  scale:1.05;
+  transition:0.3s;
+}
+
+
+.pilares {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pilar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(0,229,255,0.12);
+  border-radius: 12px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.pilar:hover {
+  border-color: rgba(0,229,255,0.35);
+  transform: translateX(4px);
+}
+
+.pilar-ico {
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.pilar-nome {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pilar-desc {
+  font-size: 0.78rem;
+  color: #7a90b8;
+}
+
+.linha-t {
+  position: relative;
+  margin-top: 2rem;
+  padding-left: 1.5rem;
+  
+}
+
+.linha-t::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #00e5ff, #7b61ff, transparent);
+}
+
+.lt-item {
+  position: relative;
+  padding: 0 0 2rem 2rem;
+  
+}
+
+.lt-item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.lt-ano {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #00e5ff;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+
+.lt-tit {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.lt-txt {
+  color: #7a90b8;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.odm-grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.odm-card {
+  padding: 0.9rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(123,97,255,0.2);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: #7a90b8;
+  transition: all 0.3s;
+}
+
+.odm-card:hover {
+  border-color: rgba(123,97,255,0.5);
+  background: rgba(123,97,255,0.07);
+  color: #e8f0ff;
+  scale:1.03;
+  transition:0.3s;
+}
+
+.odm-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: #7b61ff;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.ods-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.ods-card {
+  padding: 0;
+  border-radius: 12px;
+  transition: transform 0.25s;
+  cursor: pointer;
+  align-items: center;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+}
+
+.ods-card:hover {
+  transform: translateY(-3px);
+}
+
+.ods-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.ods-card:hover .ods-card-img {
+  opacity: 0;
+}
+
+.ods-card-content {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+}
+
+.ods-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.66rem;
+  opacity: 0.65;
+  margin-bottom: 0.25rem;
+  text-align:center;
+  text-shadow:1px 1px 5px rgba(0, 0, 0, 0.7);
+  z-index:2;
+}
+
+.ods-ico {
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+  text-align:center;
+  text-shadow:1px 1px 5px rgba(0, 0, 0, 0.7);
+  z-index:2;
+}
+
+.ods-tit {
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+  text-align:center;
+  text-shadow:1px 1px 5px rgba(0, 0, 0, 0.7);
+  z-index:2;
+}
+
+.ods-desc {
+  font-size: 0.68rem;
+  opacity: 0.75;
+  line-height: 1.4;
+  text-align:center;
+  text-shadow:1px 1px 5px rgba(0, 0, 0, 0.7);
+  z-index:2;
+}
+
+
+.idsc-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+.caixa {
+  padding: 1.6rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(0,229,255,0.1);
+  border-radius: 14px;
+}
+
+.caixa h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.9rem;
+  color: #00e5ff;
+  line-height: 1.1;
+}
+
+.caixa p {
+  color: #7a90b8;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  margin-bottom: 0.8rem;
+}
+
+.legenda {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+}
+
+.leg-bolinha {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.leg-nome {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.leg-sub {
+  font-size: 0.73rem;
+  color: #7a90b8;
+}
+
+.nums-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.num-caixa {
+  padding: 1.1rem;
+  background: rgba(0,229,255,0.04);
+  border: 1px solid rgba(0,229,255,0.12);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.num-dest {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: #00e5ff;
+  line-height: 1;
+  display: block;
+}
+
+.num-leg {
+  font-size: 0.68rem;
+  color: #7a90b8;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 0.2rem;
+}
+
+.tags-fontes {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+
+.tag-fonte {
+  padding: 0.22rem 0.65rem;
+  background: rgba(0,229,255,0.07);
+  border: 1px solid rgba(0,229,255,0.25);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: #00e5ff;
+}
+
+.americana-bloco {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(0,229,255,0.12);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.amer-topo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1.8rem;
+}
+
+.amer-estado {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: #00e5ff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.amer-titulo h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  transition:0.3s;
+  
+}
+.amer-titulo h3:hover {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  transition:0.5s;
+  scale:1.05;
+  color:gold;
+  margin:auto;
+  margin-left:10%;
+  
+}
+
+.amer-sub {
+  font-size: 0.85rem;
+  color: #7a90b8;
+  margin-top: 0.4rem;
+}
+
+.pont-caixa {
+  text-align: center;
+  padding: 1.1rem 1.4rem;
+  background: rgba(0,229,255,0.07);
+  border: 1px solid rgba(0,229,255,0.22);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.pont-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: #00e5ff;
+  line-height: 1;
+  display: block;
+}
+
+.pont-label {
+  font-size: 0.68rem;
+  color: #7a90b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pont-badge {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.18rem 0.55rem;
+  background: rgba(0,192,96,0.12);
+  border: 1px solid rgba(0,192,96,0.35);
+  border-radius: 20px;
+  color: #00c060;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.rank-grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.rank-item {
+  padding: 0.9rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.rank-item:hover {
+  border-color: rgba(123,97,255,0.3);
+  transition:0.3s;
+  scale:1.03;
+  color:white;
+}
+
+.rank-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: #7b61ff;
+  line-height: 1;
+}
+
+.rank-label {
+  font-size: 0.68rem;
+  color: #7a90b8;
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+.barras-tit h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.lista-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.barra-item {
+  display: grid;
+  grid-template-columns: 145px 1fr 40px;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barra-nome {
+  font-size: 0.76rem;
+  color: #7a90b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barra-trilho {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barra-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.barra-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  text-align: right;
+}
+
+.verde  { background: #00c060; }
+.amar   { background: #f5c400; }
+.laran  { background: #f07000; }
+.verm   { background: #e03030; }
+
+.txt-verde { color: #00c060; }
+.txt-amar  { color: #f5c400; }
+.txt-laran { color: #f07000; }
+.txt-verm  { color: #e03030; }
+
+.ff-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.ff-col h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8rem;
+}
+
+.card-det {
+  padding: 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  transition: transform 0.25s;
+}
+
+.card-det:hover {
+  transform: translateX(3px);
+}
+
+.card-forte {
+  background: rgba(0,192,96,0.05);
+  border: 1px solid rgba(0,192,96,0.22);
+  transition:0.3s;
+}
+.card-forte:hover {
+  background: rgba(0,192,96,0.35);
+  border: 1px solid rgba(0,192,96,0.22);
+  transition:0.3s;
+  scale:1.05;
+}
+
+.card-fraco {
+  background: rgba(224,48,48,0.05);
+  border: 1px solid rgba(224,48,48,0.22);
+  transition:0.3s;
+}
+
+.card-fraco:hover {
+  background: rgba(224,48,48,0.35);
+  border: 1px solid rgba(224,48,48,0.22);
+  transition:0.3s;
+  scale:1.05;
+}
+
+.det-cab {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.det-ico {
+  font-size: 1.3rem;
+}
+
+.det-nome {
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.det-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.66rem;
+  color: #7a90b8;
+}
+
+.det-desc {
+  font-size: 0.78rem;
+  color: #7a90b8;
+  line-height: 1.6;
+}
+
+.sol-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.sol-card {
+  padding: 1.4rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(0,229,255,0.1);
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.sol-card:hover {
+  border-color: rgba(0,229,255,0.3);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  background: rgba(80, 20,130,0.3);
+  transition:0.3s;
+  scale:1.03;
+}
+
+.sol-ico {
+  font-size: 1.7rem;
+  margin-bottom: 0.7rem;
+}
+
+.sol-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.66rem;
+  color: #e03030;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.sol-tit {
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+
+.sol-txt {
+  font-size: 0.78rem;
+  color: #7a90b8;
+  line-height: 1.65;
+}
+
+.sol-ref {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(0,229,255,0.05);
+  border-left: 2px solid #00e5ff;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.74rem;
+  color: #7a90b8;
+}
+
+.sol-ref strong {
+  color: #00e5ff;
+}
+
+.tab-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1.5rem;
+  border-radius: 10px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  min-width: 580px;
+}
+
+.tabela th {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  background: rgba(0,229,255,0.05);
+  border-bottom: 1px solid rgba(0,229,255,0.1);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00e5ff;
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: #7a90b8;
+}
+
+.tabela tr:hover td {
+  background: rgba(255,255,255,0.02);
+  color: #e8f0ff;
+}
+
+.tabela td:first-child {
+  color: #e8f0ff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.b-alto  { color: #00c060; font-weight: 600; }
+.b-medio { color: #f5c400; font-weight: 600; }
+
+.analise {
+  margin-top: 1.2rem;
+  padding: 1.2rem;
+  background: rgba(0,229,255,0.04);
+  border: 1px solid rgba(0,229,255,0.12);
+  border-radius: 10px;
+  font-size: 0.83rem;
+  color: #7a90b8;
+  line-height: 1.7;
+}
+
+.rodape {
+  border-top: 1px solid rgba(0,229,255,0.1);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #7a90b8;
+  font-size: 0.78rem;
+}
+
+.rodape p {
+  margin-bottom: 0.35rem;
+}
+
+.rodape a {
+  color: #00e5ff;
+  text-decoration: none;
+}
+
+.destaq {
+  color: #00e5ff;
+}
+
+@media (max-width: 800px) {
+  .nav {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-links {
+    gap: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.72rem;
+  }
+
+  .cols-2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .idsc-cols {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .odm-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ods-grade {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .ff-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rank-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .amer-topo {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .nums-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    padding: 0.7rem 0.8rem;
+    gap: 0.3rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .nav-links a {
+    font-size: 0.65rem;
+  }
+
+  .topo {
+    padding: 6rem 1rem 3rem;
+  }
+
+  .secao {
+    padding: 2.5rem 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 9vw, 3rem);
+  }
+
+  .topo-nums {
+    gap: 0.8rem;
+  }
+
+  .num-grande {
+    font-size: 2.2rem;
+  }
+
+  .ods-grade {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+  }
+
+  .ods-card {
+    padding: 0.75rem;
+  }
+
+  .ods-tit {
+    font-size: 0.72rem;
+  }
+
+  .ods-desc {
+    font-size: 0.63rem;
+  }
+
+  .odm-grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .sol-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .rank-grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .barra-item {
+    grid-template-columns: 95px 1fr 34px;
+    gap: 0.45rem;
+  }
+
+  .barra-nome {
+    font-size: 0.68rem;
+  }
+
+  .americana-bloco {
+    padding: 1.2rem 0.9rem;
+    border-radius: 12px;
+  }
+
+  .caixa {
+    padding: 1.2rem;
+  }
+
+  .nums-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .num-dest {
+    font-size: 1.8rem;
+  }
+
+  .pont-num {
+    font-size: 2.8rem;
+  }
+
+  .ff-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .card-det:hover {
+    transform: none;
+  }
+
+  .pilar:hover {
+    transform: none;
+  }
+
+  .tabela {
+    font-size: 0.75rem;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .linha-t {
+    padding-left: 1rem;
+  }
+
+  .lt-item {
+    padding: 0 0 1.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .nav-links {
+    display: none;
+  }
+
+  .ods-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .odm-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .nums-grade {
+    grid-template-columns: 1fr;
+    
+
+  }
+}
+
+    #verde{
+        transition:0.3s;
+    }
+    
+    #verde:hover{
+        transition:0.3s;
+        background-color:rgba(0, 242, 0, 0.6);
+        color:white
+    }
+    
+        #a{
+        transition:0.3s;
+    }
+    
+    #a:hover{
+        transition:0.3s;
+        background-color:rgba(244, 244, 0, 0.6);
+        color:white
+    }
+    
+        #l{
+        transition:0.3s;
+    }
+    
+    #l:hover{
+        transition:0.3s;
+        background-color:rgba(244, 158, 0, 0.6);
+        color:white
+    }
+    
+        #v{
+        transition:0.3s;
+    }
+    
+    #v:hover{
+        transition:0.3s;
+        background-color:rgba(242, 0, 0, 0.6);
+        color:white
+    }
+    
+    .tit10{transition:0.3s;}
+    
+    .tit10:hover{
+        transition:0.3s;
+        scale:1.032;
+        text-shadow:0px 0px 12px rgba(50, 50, 255, 0.8);
+    }
+    
+    .c1{
+    background-color:rgba(255, 120, 120, 0.2);
+    transition:0.3s;   
+    }   
+    .c2{
+    background-color:rgba(255, 255, 100, 0.2);
+    transition:0.3s;       
+    }
+    .c3{
+    background-color:rgba(100, 255, 100, 0.2);
+    transition:0.3s;           
+    }
+    .c4{
+    background-color:rgba(255, 100, 100, 0.2);
+    transition:0.3s;           
+    }
+    .c5{
+    background-color:rgba(255, 165, 0, 0.2);
+    transition:0.3s;           
+    }
+    .c6{
+    background-color:rgba(100, 100, 255, 0.2);
+    transition:0.3s;           
+    }
+    .c7{
+    background-color:rgba(255, 255, 0, 0.2);
+    transition:0.3s;           
+    }
+    .c8{
+    background-color:rgba(255, 20, 100, 0.2);
+    transition:0.3s;           
+    }
+    .c9{
+    background-color:rgba(255, 165, 0, 0.2);
+    transition:0.3s;           
+    }
+    .c10{
+    background-color:rgba(255, 20, 100, 0.2);
+    transition:0.3s;           
+    }
+    .c11{
+    background-color:rgba(255, 255, 50, 0.2);
+    transition:0.3s;           
+    }
+    .c12{
+    background-color:rgba(240, 240, 20, 0.2);
+    transition:0.3s;           
+    }
+    .c13{
+    background-color:rgba(0, 255, 100, 0.2);
+    transition:0.3s;           
+    }
+    .c14{
+    background-color:rgba(30, 30, 255, 0.2);
+    transition:0.3s;           
+    }
+    .c15{
+   background-color:rgba(20, 255, 40, 0.2);
+    transition:0.3s;            
+    }
+    .c16{
+    background-color:rgba(40, 40, 255, 0.2);
+    transition:0.3s;           
+    }
+    .c17{
+   background-color:rgba(0, 0, 200, 0.2);
+    transition:0.3s;            
+    }
+    
+    
+    .c1:hover{
+    background-color:rgba(255, 120, 120, 0.8);
+    transition:0.3s; 
+    scale:1.03;
+      
+    }   
+    .c2:hover{scale:1.03;
+    background-color:rgba(255, 255, 100, 0.8);
+    transition:0.3s;       
+    }
+    .c3:hover{scale:1.03;
+    background-color:rgba(100, 255, 100, 0.8);
+    transition:0.3s;           
+    }
+    .c4:hover{scale:1.03;
+    background-color:rgba(255, 100, 100, 0.8);
+    transition:0.3s;           
+    }
+    .c5:hover{scale:1.03;
+    background-color:rgba(255, 165, 0, 0.8);
+    transition:0.3s;           
+    }
+    .c6:hover{scale:1.03;
+    background-color:rgba(100, 100, 255, 0.7);
+    transition:0.3s;           
+    }
+    .c7:hover{scale:1.03;
+    background-color:rgba(255, 255, 0, 0.8);
+    transition:0.3s;           
+    }
+    .c8:hover{scale:1.03;
+    background-color:rgba(255, 20, 100, 0.8);
+    transition:0.3s;           
+    }
+    .c9:hover{scale:1.03;
+    background-color:rgba(255, 165, 0, 0.8);
+    transition:0.3s;           
+    }
+    .c10:hover{scale:1.03;
+    background-color:rgba(255, 20, 100, 0.7);
+    transition:0.3s;           
+    }
+    .c11:hover{scale:1.03;
+    background-color:rgba(255, 255, 50, 0.8);
+    transition:0.3s;           
+    }
+    .c12:hover{scale:1.03;
+    background-color:rgba(240, 240, 20, 0.8);
+    transition:0.3s;           
+    }
+    .c13:hover{scale:1.03;
+    background-color:rgba(0, 255, 100, 0.8);
+    transition:0.3s;           
+    }
+    .c14:hover{scale:1.03;
+    background-color:rgba(30, 30, 255, 0.8);
+    transition:0.3s;           
+    }
+    .c15:hover{scale:1.03;
+   background-color:rgba(20, 255, 40, 0.8);
+    transition:0.3s;            
+    }
+    .c16:hover{scale:1.03;
+    background-color:rgba(40, 40, 255, 0.8 );
+    transition:0.3s;           
+    }
+    .c17:hover{scale:1.03;
+   background-color:rgba(0, 0, 200, 0.8);
+    transition:0.3s;
+    scale:1.03;            
+    }
+    
+    .divisor-gradiente {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(to right, #007bff, #8a2be2);
+  border: none;
+  margin: 20px 0;
+}
+
+@keyframes infinito {
+   0%   { color: #ff0055; }
+            25%  { color: #00ffcc; }
+            50%  { color: #9900ff; }
+            75%  { color: #ffcc00; }
+            100% { color: #ff0055; } 
+
+}
+
+@keyframes infinitobg {
+   0%   { color: #ff0055; }
+            25%  { background-color: #00ffcc; }
+            50%  { background-color: #9900ff; }
+            75%  { background-color: #ffcc00; }
+            100% { background-color: #ff0055; } 
+
+}
+
+
+
+.infinito{
+    
+   animation: infinito 5s infinite linear;
+}
+
+.infinitobg{
+    animation: infinitobg 5s infinite linear;
+}
+
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Agenda 2030</div>
+  <div class="nav-links">
+    <a href="#agenda">Agenda</a>
+    <a href="#historia">História</a>
+    <a href="#ods">ODS</a>
+    <a href="#idsc">IDSC-BR</a>
+    <a href="#americana">Americana</a>
+    <a href="#sbo">Sta. Bárbara d'Oeste</a>
+    <a href="#pirac">Piracicaba</a>
+    <a href="#no">Nova Odessa</a>
+    <a href="#sum">Sumaré</a>
+    <a href="#comparacao">Comparação</a>
+  </div>
+</nav>
+
+<div class="topo" id="inicio">
+  <p class="topo-tag">Trabalho Escolar · Agenda 2030 & IDSC-BR</p>
+  
+<div class="tit10">
+  <h1>
+    Desenvolvimento<br>
+    <span>Sustentavel</span>
+  </h1>
+</div>
+  <p class="topo-desc">
+    Como os 17 Objetivos de Desenvolvimento Sustentável mudam o futuro das cidades brasileiras 
+  </p>
+
+  <div class="topo-nums">
+    <div class="num-item">
+      <span class="num-grande">193</span>
+      <span class="num-label">Países que fazem parte</span>
+    </div>
+    <div class="num-item">
+      <span class="num-grande">17</span>
+      <span class="num-label">Objetivos (ODS)</span>
+    </div>
+    <div class="num-item">
+      <span class="num-grande">2030</span>
+      <span class="num-label">Prazo Global</span>
+    </div>
+    <div class="num-item">
+      <span class="num-grande">5.570</span>
+      <span class="num-label">Municípios Monitorados<br>no Brasil</span>
+    </div>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<section class="secao" id="agenda">
+  <p class="sec-tag">O Pacto Global</p>
+  <h2>O que é a<p class="infinito">Agenda 2030?</p></h2>
+
+  <div class="cols-2">
+    <div>
+      <p class="txt-apag">
+        A <strong>Agenda 2030</strong> é um pacto global criado pela Organização das Nações Unidas (ONU) em <strong>2015</strong>, assinado por <strong>193 países</strong>. O documento estabelece metas para enfrentar problemas sociais, econômicos e ambientais até o ano 2030.
+      </p>
+      <p class="txt-apag">
+        Seu objetivo principal é melhorar a qualidade de vida da população mundial <strong>sem comprometer os recursos das próximas gerações</strong> — o princípio fundamental do desenvolvimento sustentável.
+      </p>
+      <p class="txt-apag">
+        A agenda se baseia em <strong>três pilares principais</strong> que funcionam de uma forma integrada: avanços na educação, por exemplo, influenciam diretamente a saúde, a redução das desigualdades e a renda da população.
+      </p>
+    </div>
+
+    <div class="pilares">
+      <div class="pilar">
+        <div class="pilar-ico">📈</div>
+        <div>
+          <div class="pilar-nome">Desenvolvimento Econômico</div>
+          <div class="pilar-desc">Crescimento sustentável, emprego digno e inovação</div>
+        </div>
+      </div>
+      <div class="pilar">
+        <div class="pilar-ico">🤝</div>
+        <div>
+          <div class="pilar-nome">Inclusão Social</div>
+          <div class="pilar-desc">Redução de desigualdades e acesso universal a serviços</div>
+        </div>
+      </div>
+      <div class="pilar">
+        <div class="pilar-ico">🌱</div>
+        <div>
+          <div class="pilar-nome">Preservação Ambiental</div>
+          <div class="pilar-desc">Proteção dos ecossistemas e combate às mudanças climáticas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao" id="historia">
+  <p class="sec-tag">Contexto histórico</p>
+  <h2>Como chegamos<br>até aqui?</h2>
+
+  <div class="linha-t">
+    <div class="lt-item">
+      <div class="lt-ano">1972</div>
+      <div class="lt-tit">Conferência de Estocolmo</div>
+      <div class="lt-txt">Primeira grande conferência internacional dedicada ao meio ambiente. Os países reconheceram que o crescimento econômico precisava considerar os impactos ambientais — um marco histórico na consciência global.</div>
+    </div>
+    <div class="lt-item">
+      <div class="lt-ano">1987</div>
+      <div class="lt-tit">Relatório Brundtland</div>
+      <div class="lt-txt">A Comissão Mundial sobre Meio Ambiente publicou "Nosso Futuro Comum", popularizando o conceito de desenvolvimento sustentável: atender às necessidades do presente sem comprometer a capacidade das futuras gerações.</div>
+    </div>
+    <div class="lt-item">
+      <div class="lt-ano">1992</div>
+      <div class="lt-tit">ECO-92 & Agenda 21 · Rio de Janeiro</div>
+      <div class="lt-txt">No Rio de Janeiro, surgiu a Agenda 21 — um plano de ação global integrando proteção ambiental, combate à pobreza, educação, gestão de recursos naturais e desenvolvimento econômico sustentável.</div>
+    </div>
+    <div class="lt-item">
+      <div class="lt-ano">2000–2015</div>
+      <div class="lt-tit">Objetivos de Desenvolvimento do Milênio (ODM)</div>
+      <div class="lt-txt">Aprovados na Cúpula do Milênio da ONU, os 8 ODM trouxeram avanços: redução da pobreza extrema, maior acesso à educação básica, diminuição da mortalidade infantil. Mas foram criticados por focar apenas em países em desenvolvimento.</div>
+    </div>
+    <div class="lt-item">
+      <div class="lt-ano">2015</div>
+      <div class="lt-tit">Agenda 2030 & 17 ODS</div>
+      <div class="lt-txt">Em resposta às limitações dos ODM, 193 países assinaram a Agenda 2030 com 17 Objetivos de Desenvolvimento Sustentável — universais, integrados e aplicáveis a todos os países do mundo.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.05em;margin-bottom:1rem;color:#7b61ff;">Os 8 ODM (2000–2015)</h3>
+    <div class="odm-grade">
+      <div class="odm-card"><div class="odm-num">01</div>Erradicar a extrema pobreza e a fome</div>
+      <div class="odm-card"><div class="odm-num">02</div>Atingir o ensino básico universal</div>
+      <div class="odm-card"><div class="odm-num">03</div>Promover a igualdade de gênero e autonomia das mulheres</div>
+      <div class="odm-card"><div class="odm-num">04</div>Reduzir a mortalidade infantil</div>
+      <div class="odm-card"><div class="odm-num">05</div>Melhorar a saúde materna</div>
+      <div class="odm-card"><div class="odm-num">06</div>Combater HIV/AIDS, malária e outras doenças</div>
+      <div class="odm-card"><div class="odm-num">07</div>Garantir a sustentabilidade ambiental</div>
+      <div class="odm-card"><div class="odm-num">08</div>Estabelecer uma parceria mundial para o desenvolvimento</div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao" id="ods">
+  <p class="sec-tag">Os objetivos globais</p>
+  <h2>Os 17 ODS da<br>Agenda 2030</h2>
+
+  <div class="cols-2" style="margin-bottom:1.5rem;">
+    <p class="txt-apag">Os 17 Objetivos de Desenvolvimento Sustentável funcionam de forma <strong>integrada e indivisível</strong>. Cada avanço em um objetivo impacta positivamente os demais — por isso a abordagem sistêmica é essencial para alcançar as metas até 2030.</p>
+    <p class="txt-apag">A Agenda 2030 depende da participação conjunta entre <strong>poder público, setor privado e sociedade civil</strong>, orientando políticas públicas, investimentos urbanos e estratégias de desenvolvimento em todo o mundo.</p>
+  </div>
+
+  <div class="ods-grade">
+    <div id="c1" class="ods-card c1"><img src="ods1.jpg" class="ods-card-img" alt="ODS 1"><div class="ods-card-content"><div class="ods-num">ODS 01</div><div class="ods-ico">🏚️</div><div class="ods-tit">Erradicação da Pobreza</div><div class="ods-desc">Acabar com a pobreza extrema e reduzir a vulnerabilidade social.</div></div></div>
+    <div class="ods-card c2"><img src="ods2.jpg" class="ods-card-img" alt="ODS 2"><div class="ods-card-content"><div class="ods-num">ODS 02</div><div class="ods-ico">🌾</div><div class="ods-tit">Fome Zero e Agricultura Sustentável</div><div class="ods-desc">Combater a fome, melhorar a nutrição e incentivar práticas agrícolas sustentáveis.</div></div></div>
+    <div id="c3" class="ods-card c3"><img src="1000181080.jpg" class="ods-card-img" alt="ODS 3"><div class="ods-card-content"><div class="ods-num">ODS 03</div><div class="ods-ico">🏥</div><div class="ods-tit">Saúde e Bem-Estar</div><div class="ods-desc">Acesso universal à saúde e redução da mortalidade infantil.</div></div></div>
+    <div class="ods-card c4"><img src="ods4.jpg" class="ods-card-img" alt="ODS 4"><div class="ods-card-content"><div class="ods-num">ODS 04</div><div class="ods-ico">📚</div><div class="ods-tit">Educação de Qualidade</div><div class="ods-desc">Educação inclusiva, gratuita e de qualidade para todos ao longo da vida.</div></div></div>
+    <div class="ods-card c5"><img src="1000181082.jpg" class="ods-card-img" alt="ODS 5"><div class="ods-card-content"><div class="ods-num">ODS 05</div><div class="ods-ico">⚧️</div><div class="ods-tit">Igualdade de Gênero</div><div class="ods-desc">Garantir igualdade de direitos entre gêneros e combater a violência.</div></div></div>
+    <div class="ods-card c6"><img src="ods6.jpg" class="ods-card-img" alt="ODS 6"><div class="ods-card-content"><div class="ods-num">ODS 06</div><div class="ods-ico">💧</div><div class="ods-tit">Água Potável e Saneamento</div><div class="ods-desc">Acesso à água potável e preservação dos recursos hídricos.</div></div></div>
+    <div class="ods-card c7"><img src="ods7.jpg" class="ods-card-img" alt="ODS 7"><div class="ods-card-content"><div class="ods-num">ODS 07</div><div class="ods-ico">⚡</div><div class="ods-tit">Energia Limpa e Acessível</div><div class="ods-desc">Incentivar o uso de energia renovável, limpa e acessível por todos.</div></div></div>
+    <div class="ods-card c8"><img src="ods8.jpg" class="ods-card-img" alt="ODS 8"><div class="ods-card-content"><div class="ods-num">ODS 08</div><div class="ods-ico">💼</div><div class="ods-tit">Trabalho Decente e Crescimento Econômico</div><div class="ods-desc">Estimular empregos, valorização do trabalhador e crescimento sustentável.</div></div></div>
+    <div class="ods-card c9"><img src="ods9.webp" class="ods-card-img" alt="ODS 9"><div class="ods-card-content"><div class="ods-num">ODS 09</div><div class="ods-ico">🏭</div><div class="ods-tit">Indústria, Inovação e Infraestrutura</div><div class="ods-desc">Fortalecer a infraestrutura, a tecnologia e a inovação industrial.</div></div></div>
+    <div class="ods-card c10"><img src="ods-10-hd_png.jpg" class="ods-card-img" alt="ODS 10"><div class="ods-card-content"><div class="ods-num">ODS 10</div><div class="ods-ico">⚖️</div><div class="ods-tit">Redução das Desigualdades</div><div class="ods-desc">Reduzir as desigualdades econômicas e sociais dentro e entre os países.</div></div></div>
+    <div class="ods-card c11"><img src="ODS11_pt.jpg" class="ods-card-img" alt="ODS 11"><div class="ods-card-content"><div class="ods-num">ODS 11</div><div class="ods-ico">🏙️</div><div class="ods-tit">Cidades e Comunidades Sustentáveis</div><div class="ods-desc">Cidades mais seguras, organizadas, inclusivas e sustentáveis.</div></div></div>
+    <div class="ods-card c12"><img src="ODS12_pt_.jpg" class="ods-card-img" alt="ODS 12"><div class="ods-card-content"><div class="ods-num">ODS 12</div><div class="ods-ico">♻️</div><div class="ods-tit">Consumo e Produção Responsáveis</div><div class="ods-desc">Reduzir o desperdício e promover o uso consciente dos recursos naturais.</div></div></div>
+    <div class="ods-card c13"><img src="ODS13.jpg" class="ods-card-img" alt="ODS 13"><div class="ods-card-content"><div class="ods-num">ODS 13</div><div class="ods-ico">🌡️</div><div class="ods-tit">Ação Climática</div><div class="ods-desc">Reduzir os impactos das mudanças climáticas e incentivar políticas ambientais.</div></div></div>
+    <div class="ods-card c14"><img src="ODS14-1-e1630340804753.jpg" class="ods-card-img" alt="ODS 14"><div class="ods-card-content"><div class="ods-num">ODS 14</div><div class="ods-ico">🌊</div><div class="ods-tit">Vida na Água</div><div class="ods-desc">Proteger os oceanos, rios, mares e os recursos hídricos do planeta.</div></div></div>
+    <div class="ods-card c15"><img src="ods-15_png.jpg" class="ods-card-img" alt="ODS 15"><div class="ods-card-content"><div class="ods-num">ODS 15</div><div class="ods-ico">🌳</div><div class="ods-tit">Vida Terrestre</div><div class="ods-desc">Preservar florestas, biodiversidade e recuperar áreas degradadas.</div></div></div>
+    <div class="ods-card c16"><img src="Objetivo_Desenvolvimento_Sustentável_16_PT.jpg" class="ods-card-img" alt="ODS 16"><div class="ods-card-content"><div class="ods-num">ODS 16</div><div class="ods-ico">🕊️</div><div class="ods-tit">Paz, Justiça e Instituições Eficazes</div><div class="ods-desc">Combater a violência, fortalecer as leis e promover transparência.</div></div></div>
+    <div class="ods-card c17"><img src="ods17.png" class="ods-card-img" alt="ODS 17"><div class="ods-card-content"><div class="ods-num">ODS 17</div><div class="ods-ico">🌐</div><div class="ods-tit">Parcerias e Meios de Implementação</div><div class="ods-desc">Cooperação entre governos, empresas, universidades e sociedade civil.</div></div></div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao" id="idsc">
+  <p class="sec-tag">Ferramenta de monitoramento</p>
+  <h2>O que é o<br>IDSC-BR?</h2>
+
+  <div class="idsc-cols">
+    <div>
+      <div class="caixa" style="margin-bottom:1rem;">
+        <h3>Índice de Desenvolvimento Sustentável das Cidades</h3>
+        <p>O <strong>IDSC-BR</strong> mede o desempenho dos municípios brasileiros no cumprimento das 17 ODS. Foi criado pelo <strong>Instituto Cidades Sustentáveis</strong> em parceria com a <strong>SDSN</strong>, rede ligada à ONU.</p>
+        <p>O projeto tem apoio técnico do <strong>Cebrap</strong> e financiamento da Caixa Econômica Federal, Ministério do Meio Ambiente e União Europeia.</p>
+        <p style="color:gold;font-weight:600;">O Brasil foi o primeiro país do mundo a monitorar todas as cidades com base nas ODS.</p>
+      </div>
+
+      <div class="caixa">
+        <h3>Sistema de Cores</h3>
+        <div class="legenda">
+          <div id="verde" class="leg-item">
+            <div class="leg-bolinha" style="background:#00c060;box-shadow:0 0 7px #00c060;"></div>
+            <div>
+              <div class="leg-nome" style="color:#00c060;">Verde</div>
+              <div class="leg-sub">Desempenho próximo da meta — Excelente</div>
+            </div>
+          </div>
+          <div id="a" class="leg-item">
+            <div class="leg-bolinha" style="background:#f5c400;box-shadow:0 0 7px #f5c400;"></div>
+            <div>
+              <div class="leg-nome" style="color:#f5c400;">Amarelo</div>
+              <div class="leg-sub">Situação intermediária — Atenção</div>
+            </div>
+          </div>
+          <div id="l" class="leg-item">
+            <div class="leg-bolinha" style="background:#f07000;box-shadow:0 0 7px #f07000;"></div>
+            <div>
+              <div class="leg-nome" style="color:#f07000;">Laranja</div>
+              <div class="leg-sub">Abaixo do esperado — Preocupante</div>
+            </div>
+          </div>
+          <div id="v" class="leg-item">
+            <div class="leg-bolinha" style="background:#e03030;box-shadow:0 0 7px #e03030;"></div>
+            <div>
+              <div class="leg-nome" style="color:#e03030;">Vermelho</div>
+              <div class="leg-sub">Cenário crítico — Crítico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nums-grade" style="margin-bottom:1rem;">
+        <div class="num-caixa">
+          <span class="num-dest">~100</span>
+          <span class="num-leg">Indicadores Oficiais</span>
+        </div>
+        <div class="num-caixa">
+          <span class="num-dest">0–100</span>
+          <span class="num-leg">Escala de Pontuação</span>
+        </div>
+        <div class="num-caixa">
+          <span class="num-dest">5.570</span>
+          <span class="num-leg">Municípios Avaliados</span>
+        </div>
+        <div class="num-caixa">
+          <span class="num-dest">1º</span>
+          <span class="num-leg">País a monitorar todas as cidades</span>
+        </div>
+      </div>
+
+      <div class="caixa">
+        <h3>Como Funciona?</h3>
+        <p>O sistema usa cerca de <strong>100 indicadores oficiais</strong> do IBGE, Inep, DataSUS e outros, analisando educação, saúde, desigualdade, renda, energia e qualidade urbana.</p>
+        <p>Cada indicador recebe uma <strong>pontuação de 0 a 100</strong>. O resultado é uma nota por ODS e uma pontuação geral — quanto mais próximo de 100, melhor o desempenho da cidade.</p>
+        <p>Um diferencial importante é permitir <strong>comparar cidades</strong> ao longo do tempo, identificando onde investir com mais urgência.</p>
+        <div class="tags-fontes">
+          <span class="tag-fonte">IBGE</span>
+          <span class="tag-fonte">Inep</span>
+          <span class="tag-fonte">DataSUS</span>
+          <span class="tag-fonte">Cebrap</span>
+          <span class="tag-fonte">SDSN / ONU</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor-gradiente"></div>
+
+
+<iframe src="https://idsc-sp.cidadessustentaveis.org.br/map" width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy" align-items:center; margin:0 auto; box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8); border:2px solid white; ></iframe>
+
+<div class="divisor-gradiente"></div>
+
+
+<section class="secao" id="americana">
+  <p class="sec-tag">Estudo de Caso
+<br>no IDSC-SP</p>
+
+  <div class="americana-bloco">
+    <div class="amer-topo">
+      <div class="amer-titulo">
+        <div class="amer-estado">📍 Estado de São Paulo · Região Metropolitana de Campinas</div>
+        <h3 class="titcidade">Americana</h3>
+        <p class="amer-sub">Município com alto nível de desenvolvimento sustentável — referência na região.</p>
+      </div>
+      <div class="pont-caixa">
+        <span class="pont-num">61,64</span>
+        <div class="pont-label">Pontuação IDSC-SP</div>
+        <div class="pont-badge">Nível ALTO</div>
+      </div>
+    </div>
+
+    <div class="rank-grade">
+      <div class="rank-item">
+        <div class="rank-num">#38</div>
+        <div class="rank-label">Ranking Estadual<br><small>de 645 municípios</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Top 6%</div>
+        <div class="rank-label">Melhor que 94%<br><small>dos municípios do estado</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Alto</div>
+        <div class="rank-label">Nível de<br><small>Desenvolvimento</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">~241k</div>
+        <div class="rank-label">Habitantes<br><small>aprox. (IBGE)</small></div>
+      </div>
+    </div>
+
+  <div class="ff-grade">
+    <div class="ff-col">
+      <h4 style="color:#00c060; text-align:center;">ODS Fortes</h4>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          <div class="det-ico">⚡</div>
+          <div>
+            <div class="det-nome">ODS 7 · Energia Limpa e Acessível</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">Americana garante acesso à energia elétrica para praticamente toda a população e avança na redução de gases de efeito estufa, facilitando a transição para uma matriz energética de baixo carbono.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 9 · Indústria, Inovação e Infraestrutura</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">A cidade possui infraestrutura resiliente e industrialização sustentável. Destaca-se pelo setor têxtil e de confecções, além de bons indicadores de acesso à internet e logística.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 14 · Vida na Água</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">O esgoto é bem tratado antes de chegar nos rios. A cidade investe em modernização das Estações de Tratamento de Esgoto, melhorando a qualidade do Rio Piracicaba e do Reservatório de Salto Grande.</div>
+      </div>
+    </div>
+
+    <div class="ff-col">
+      
+      <h4 class="" style="color:#e03030; text-align:center;">ODS Fracos</h4>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 5 · Igualdade de Gênero</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Indicadores preocupantes de violência doméstica e desigualdade salarial. Sub-representação feminina em cargos de liderança. Taxa de feminicídio e acesso a serviços de proteção à mulher precisam de atenção urgente.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 16 · Paz, Justiça e Instituições</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Desafios em segurança pública, taxa de homicídios e crimes violentos. A confiança nas instituições é baixa, indicando necessidade de investimento em segurança comunitária e transparência institucional.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 10 · Redução das Desigualdades</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">O índice de Gini aponta disparidades significativas de renda. Concentração de riqueza entre os mais ricos e vulnerabilidade social de grupos marginalizados comprometem o desenvolvimento equitativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao">
+  <p class="sec-tag">Caminhos para o futuro</p>
+  <h2>Soluções para os<br>ODS mais fracos</h2>
+
+  <div class="sol-grade">
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 5 · Igualdade de Gênero</div>
+      <div class="sol-tit">Redes de Proteção e Representação</div>
+      <div class="sol-txt">Implementar Centros de Referência de Atendimento à Mulher (CRAM), campanhas educativas nas escolas sobre igualdade de gênero, políticas de cotas em cargos públicos e incentivos a empresas com equidade salarial.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Curitiba (PR) reduziu casos de violência doméstica com rede integrada de proteção e monitoramento via aplicativo.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 16 · Paz e Justiça</div>
+      <div class="sol-tit">Segurança Comunitária e Transparência</div>
+      <div class="sol-txt">Policiamento comunitário, câmeras inteligentes, ouvidorias municipais fortalecidas, portais de transparência com dados atualizados e Orçamento Participativo para a população.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Niterói (RJ) usa vigilância preditiva e ações sociais integradas, sendo uma das cidades mais seguras do Brasil no IDSC.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 10 · Redução das Desigualdades</div>
+      <div class="sol-tit">Políticas de Renda e Inclusão Social</div>
+      <div class="sol-txt">Ampliar transferência de renda, investir em habitação social central, garantir transporte público de qualidade, criar zonas de economia solidária e fortalecer microcrédito para empreendedores vulneráveis.</div>
+      <div class="sol-ref"><strong>Referência:</strong> São Carlos (SP) criou programas de inclusão produtiva vinculados à universidade, reduzindo o Gini com empregos qualificados.</div>
+    </div>
+  </div>
+  <div id="sbo"></div>
+    <div class="americana-bloco">
+    <div class="amer-topo">
+      <div class="amer-titulo">
+        <div class="amer-estado">📍 Estado de São Paulo · Região Metropolitana de Campinas</div>
+        <h3 class="titcidade">Santa Bárbara d'Oeste</h3>
+        <p class="amer-sub">Município com um nível médio de desenvolvimento sustentável</p>
+      </div>
+      <div class="pont-caixa">
+        <span class="pont-num">56,68</span>
+        <div class="pont-label">Pontuação IDSC-SP</div>
+        <div class="pont-badge">Nível MÉDIO</div>
+      </div>
+    </div>
+
+    <div class="rank-grade">
+      <div class="rank-item">
+        <div class="rank-num">#294</div>
+        <div class="rank-label">Ranking Estadual<br><small>de 645 municípios</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Top 45%</div>
+        <div class="rank-label">Melhor que 55%<br><small>dos municípios do estado</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Médio</div>
+        <div class="rank-label">Nível de<br><small>Desenvolvimento</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">~189k</div>
+        <div class="rank-label">Habitantes<br><small>aprox. (IBGE)</small></div>
+      </div>
+    </div>
+
+  <div class="ff-grade">
+    <div class="ff-col">
+      <h4 style="color:#00c060; text-align:center;">ODS Fortes</h4>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          <div class="det-ico">⚡</div>
+          <div>
+            <div class="det-nome">ODS 7 · Energia Limpa e Acessível</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">Americana garante acesso à energia elétrica para praticamente toda a população e avança na redução de gases de efeito estufa, facilitando a transição para uma matriz energética de baixo carbono.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 9 · Indústria, Inovação e Infraestrutura</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">A cidade possui infraestrutura resiliente e industrialização sustentável. Destaca-se pelo setor têxtil e de confecções, além de bons indicadores de acesso à internet e logística.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 14 · Vida na Água</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">O esgoto é bem tratado antes de chegar nos rios. A cidade investe em modernização das Estações de Tratamento de Esgoto, melhorando a qualidade do Rio Piracicaba e do Reservatório de Salto Grande.</div>
+      </div>
+    </div>
+
+    <div class="ff-col">
+      
+      <h4 class="" style="color:#e03030; text-align:center;">ODS Fracos</h4>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 5 · Igualdade de Gênero</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Indicadores preocupantes de violência doméstica e desigualdade salarial. Sub-representação feminina em cargos de liderança. Taxa de feminicídio e acesso a serviços de proteção à mulher precisam de atenção urgente.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 16 · Paz, Justiça e Instituições</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Desafios em segurança pública, taxa de homicídios e crimes violentos. A confiança nas instituições é baixa, indicando necessidade de investimento em segurança comunitária e transparência institucional.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 10 · Redução das Desigualdades</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">O índice de Gini aponta disparidades significativas de renda. Concentração de riqueza entre os mais ricos e vulnerabilidade social de grupos marginalizados comprometem o desenvolvimento equitativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao">
+  <p class="sec-tag">Caminhos para o futuro</p>
+  <h2>Soluções para os<br>ODS mais fracos</h2>
+
+  <div class="sol-grade">
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 5 · Igualdade de Gênero</div>
+      <div class="sol-tit">Redes de Proteção e Representação</div>
+      <div class="sol-txt">Implementar Centros de Referência de Atendimento à Mulher (CRAM), campanhas educativas nas escolas sobre igualdade de gênero, políticas de cotas em cargos públicos e incentivos a empresas com equidade salarial.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Curitiba (PR) reduziu casos de violência doméstica com rede integrada de proteção e monitoramento via aplicativo.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 16 · Paz e Justiça</div>
+      <div class="sol-tit">Segurança Comunitária e Transparência</div>
+      <div class="sol-txt">Policiamento comunitário, câmeras inteligentes, ouvidorias municipais fortalecidas, portais de transparência com dados atualizados e Orçamento Participativo para a população.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Niterói (RJ) usa vigilância preditiva e ações sociais integradas, sendo uma das cidades mais seguras do Brasil no IDSC.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 10 · Redução das Desigualdades</div>
+      <div class="sol-tit">Políticas de Renda e Inclusão Social</div>
+      <div class="sol-txt">Ampliar transferência de renda, investir em habitação social central, garantir transporte público de qualidade, criar zonas de economia solidária e fortalecer microcrédito para empreendedores vulneráveis.</div>
+      <div class="sol-ref"><strong>Referência:</strong> São Carlos (SP) criou programas de inclusão produtiva vinculados à universidade, reduzindo o Gini com empregos qualificados.</div>
+    </div>
+  </div>
+  
+  <div id="pirac"</div>
+    <div class="americana-bloco">
+    <div class="amer-topo">
+      <div class="amer-titulo">
+        <div class="amer-estado">📍 Estado de São Paulo · Região Metropolitana de Campinas</div>
+        <h3 class="titcidade">Piracicaba</h3>
+        <p class="amer-sub">Município com alto nível de desenvolvimento sustentável — referência na região.</p>
+      </div>
+      <div class="pont-caixa">
+        <span class="pont-num">62,13</span>
+        <div class="pont-label">Pontuação IDSC-SP</div>
+        <div class="pont-badge">Nível ALTO</div>
+      </div>
+    </div>
+
+    <div class="rank-grade">
+      <div class="rank-item">
+        <div class="rank-num">#27</div>
+        <div class="rank-label">Ranking Estadual<br><small>de 645 municípios</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Top 4%</div>
+        <div class="rank-label">Melhor que 96%<br><small>dos municípios do estado</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Alto</div>
+        <div class="rank-label">Nível de<br><small>Desenvolvimento</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">~440k</div>
+        <div class="rank-label">Habitantes<br><small>aprox. (IBGE)</small></div>
+      </div>
+    </div>
+
+  <div class="ff-grade">
+    <div class="ff-col">
+      <h4 style="color:#00c060; text-align:center;">ODS Fortes</h4>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          <div class="det-ico">⚡</div>
+          <div>
+            <div class="det-nome">ODS 7 · Energia Limpa e Acessível</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">Americana garante acesso à energia elétrica para praticamente toda a população e avança na redução de gases de efeito estufa, facilitando a transição para uma matriz energética de baixo carbono.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 9 · Indústria, Inovação e Infraestrutura</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">A cidade possui infraestrutura resiliente e industrialização sustentável. Destaca-se pelo setor têxtil e de confecções, além de bons indicadores de acesso à internet e logística.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 14 · Vida na Água</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">O esgoto é bem tratado antes de chegar nos rios. A cidade investe em modernização das Estações de Tratamento de Esgoto, melhorando a qualidade do Rio Piracicaba e do Reservatório de Salto Grande.</div>
+      </div>
+    </div>
+
+    <div class="ff-col">
+      
+      <h4 class="" style="color:#e03030; text-align:center;">ODS Fracos</h4>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 5 · Igualdade de Gênero</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Indicadores preocupantes de violência doméstica e desigualdade salarial. Sub-representação feminina em cargos de liderança. Taxa de feminicídio e acesso a serviços de proteção à mulher precisam de atenção urgente.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 16 · Paz, Justiça e Instituições</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Desafios em segurança pública, taxa de homicídios e crimes violentos. A confiança nas instituições é baixa, indicando necessidade de investimento em segurança comunitária e transparência institucional.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 10 · Redução das Desigualdades</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">O índice de Gini aponta disparidades significativas de renda. Concentração de riqueza entre os mais ricos e vulnerabilidade social de grupos marginalizados comprometem o desenvolvimento equitativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao">
+  <p class="sec-tag">Caminhos para o futuro</p>
+  <h2>Soluções para os<br>ODS mais fracos</h2>
+
+  <div class="sol-grade">
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 5 · Igualdade de Gênero</div>
+      <div class="sol-tit">Redes de Proteção e Representação</div>
+      <div class="sol-txt">Implementar Centros de Referência de Atendimento à Mulher (CRAM), campanhas educativas nas escolas sobre igualdade de gênero, políticas de cotas em cargos públicos e incentivos a empresas com equidade salarial.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Curitiba (PR) reduziu casos de violência doméstica com rede integrada de proteção e monitoramento via aplicativo.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 16 · Paz e Justiça</div>
+      <div class="sol-tit">Segurança Comunitária e Transparência</div>
+      <div class="sol-txt">Policiamento comunitário, câmeras inteligentes, ouvidorias municipais fortalecidas, portais de transparência com dados atualizados e Orçamento Participativo para a população.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Niterói (RJ) usa vigilância preditiva e ações sociais integradas, sendo uma das cidades mais seguras do Brasil no IDSC.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 10 · Redução das Desigualdades</div>
+      <div class="sol-tit">Políticas de Renda e Inclusão Social</div>
+      <div class="sol-txt">Ampliar transferência de renda, investir em habitação social central, garantir transporte público de qualidade, criar zonas de economia solidária e fortalecer microcrédito para empreendedores vulneráveis.</div>
+      <div class="sol-ref"><strong>Referência:</strong> São Carlos (SP) criou programas de inclusão produtiva vinculados à universidade, reduzindo o Gini com empregos qualificados.</div>
+    </div>
+  </div>
+  
+  <div id="no"></div>
+    <div class="americana-bloco">
+    <div class="amer-topo">
+      <div class="amer-titulo">
+        <div class="amer-estado">📍 Estado de São Paulo · Região Metropolitana de Campinas</div>
+        <h3 class="titcidade">Nova Odessa</h3>
+        <p class="amer-sub">Município com alto nível de desenvolvimento sustentável — referência na região.</p>
+      </div>
+      <div class="pont-caixa">
+        <span class="pont-num">61,64</span>
+        <div class="pont-label">Pontuação IDSC-BR</div>
+        <div class="pont-badge">Nível ALTO</div>
+      </div>
+    </div>
+
+    <div class="rank-grade">
+      <div class="rank-item">
+        <div class="rank-num">#38</div>
+        <div class="rank-label">Ranking Estadual<br><small>de 645 municípios</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Top 6%</div>
+        <div class="rank-label">Melhor que 94%<br><small>dos municípios do estado</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Alto</div>
+        <div class="rank-label">Nível de<br><small>Desenvolvimento</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">~241k</div>
+        <div class="rank-label">Habitantes<br><small>aprox. (IBGE)</small></div>
+      </div>
+    </div>
+
+  <div class="ff-grade">
+    <div class="ff-col">
+      <h4 style="color:#00c060; text-align:center;">ODS Fortes</h4>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          <div class="det-ico">⚡</div>
+          <div>
+            <div class="det-nome">ODS 7 · Energia Limpa e Acessível</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">Americana garante acesso à energia elétrica para praticamente toda a população e avança na redução de gases de efeito estufa, facilitando a transição para uma matriz energética de baixo carbono.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 9 · Indústria, Inovação e Infraestrutura</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">A cidade possui infraestrutura resiliente e industrialização sustentável. Destaca-se pelo setor têxtil e de confecções, além de bons indicadores de acesso à internet e logística.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 14 · Vida na Água</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">O esgoto é bem tratado antes de chegar nos rios. A cidade investe em modernização das Estações de Tratamento de Esgoto, melhorando a qualidade do Rio Piracicaba e do Reservatório de Salto Grande.</div>
+      </div>
+    </div>
+
+    <div class="ff-col">
+      
+      <h4 class="" style="color:#e03030; text-align:center;">ODS Fracos</h4>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 5 · Igualdade de Gênero</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Indicadores preocupantes de violência doméstica e desigualdade salarial. Sub-representação feminina em cargos de liderança. Taxa de feminicídio e acesso a serviços de proteção à mulher precisam de atenção urgente.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 16 · Paz, Justiça e Instituições</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Desafios em segurança pública, taxa de homicídios e crimes violentos. A confiança nas instituições é baixa, indicando necessidade de investimento em segurança comunitária e transparência institucional.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 10 · Redução das Desigualdades</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">O índice de Gini aponta disparidades significativas de renda. Concentração de riqueza entre os mais ricos e vulnerabilidade social de grupos marginalizados comprometem o desenvolvimento equitativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao">
+  <p class="sec-tag">Caminhos para o futuro</p>
+  <h2>Soluções para os<br>ODS mais fracos</h2>
+
+  <div class="sol-grade">
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 5 · Igualdade de Gênero</div>
+      <div class="sol-tit">Redes de Proteção e Representação</div>
+      <div class="sol-txt">Implementar Centros de Referência de Atendimento à Mulher (CRAM), campanhas educativas nas escolas sobre igualdade de gênero, políticas de cotas em cargos públicos e incentivos a empresas com equidade salarial.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Curitiba (PR) reduziu casos de violência doméstica com rede integrada de proteção e monitoramento via aplicativo.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 16 · Paz e Justiça</div>
+      <div class="sol-tit">Segurança Comunitária e Transparência</div>
+      <div class="sol-txt">Policiamento comunitário, câmeras inteligentes, ouvidorias municipais fortalecidas, portais de transparência com dados atualizados e Orçamento Participativo para a população.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Niterói (RJ) usa vigilância preditiva e ações sociais integradas, sendo uma das cidades mais seguras do Brasil no IDSC.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 10 · Redução das Desigualdades</div>
+      <div class="sol-tit">Políticas de Renda e Inclusão Social</div>
+      <div class="sol-txt">Ampliar transferência de renda, investir em habitação social central, garantir transporte público de qualidade, criar zonas de economia solidária e fortalecer microcrédito para empreendedores vulneráveis.</div>
+      <div class="sol-ref"><strong>Referência:</strong> São Carlos (SP) criou programas de inclusão produtiva vinculados à universidade, reduzindo o Gini com empregos qualificados.</div>
+    </div>
+  </div>
+  
+  <div id="sum"></div>
+    <div class="americana-bloco">
+    <div class="amer-topo">
+      <div class="amer-titulo">
+        <div class="amer-estado">📍 Estado de São Paulo · Região Metropolitana de Campinas</div>
+        <h3 class="titcidade">Sumaré</h3>
+        <p class="amer-sub">Município com alto nível de desenvolvimento sustentável — referência na região.</p>
+      </div>
+      <div class="pont-caixa">
+        <span class="pont-num">61,64</span>
+        <div class="pont-label">Pontuação IDSC-BR</div>
+        <div class="pont-badge">Nível ALTO</div>
+      </div>
+    </div>
+
+    <div class="rank-grade">
+      <div class="rank-item">
+        <div class="rank-num">#38</div>
+        <div class="rank-label">Ranking Estadual<br><small>de 645 municípios</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Top 6%</div>
+        <div class="rank-label">Melhor que 94%<br><small>dos municípios do estado</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">Alto</div>
+        <div class="rank-label">Nível de<br><small>Desenvolvimento</small></div>
+      </div>
+      <div class="rank-item">
+        <div class="rank-num">~241k</div>
+        <div class="rank-label">Habitantes<br><small>aprox. (IBGE)</small></div>
+      </div>
+    </div>
+
+  <div class="ff-grade">
+    <div class="ff-col">
+      <h4 style="color:#00c060; text-align:center;">ODS Fortes</h4>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          <div class="det-ico">⚡</div>
+          <div>
+            <div class="det-nome">ODS 7 · Energia Limpa e Acessível</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">Americana garante acesso à energia elétrica para praticamente toda a população e avança na redução de gases de efeito estufa, facilitando a transição para uma matriz energética de baixo carbono.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 9 · Indústria, Inovação e Infraestrutura</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">A cidade possui infraestrutura resiliente e industrialização sustentável. Destaca-se pelo setor têxtil e de confecções, além de bons indicadores de acesso à internet e logística.</div>
+      </div>
+
+      <div class="card-det card-forte">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 14 · Vida na Água</div>
+            <div class="det-sub">Desempenho: Alto</div>
+          </div>
+        </div>
+        <div class="det-desc">O esgoto é bem tratado antes de chegar nos rios. A cidade investe em modernização das Estações de Tratamento de Esgoto, melhorando a qualidade do Rio Piracicaba e do Reservatório de Salto Grande.</div>
+      </div>
+    </div>
+
+    <div class="ff-col">
+      
+      <h4 class="" style="color:#e03030; text-align:center;">ODS Fracos</h4>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 5 · Igualdade de Gênero</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Indicadores preocupantes de violência doméstica e desigualdade salarial. Sub-representação feminina em cargos de liderança. Taxa de feminicídio e acesso a serviços de proteção à mulher precisam de atenção urgente.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 16 · Paz, Justiça e Instituições</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">Desafios em segurança pública, taxa de homicídios e crimes violentos. A confiança nas instituições é baixa, indicando necessidade de investimento em segurança comunitária e transparência institucional.</div>
+      </div>
+
+      <div class="card-det card-fraco">
+        <div class="det-cab">
+          
+          <div>
+            <div class="det-nome">ODS 10 · Redução das Desigualdades</div>
+            <div class="det-sub">Desempenho: Crítico</div>
+          </div>
+        </div>
+        <div class="det-desc">O índice de Gini aponta disparidades significativas de renda. Concentração de riqueza entre os mais ricos e vulnerabilidade social de grupos marginalizados comprometem o desenvolvimento equitativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao">
+  <p class="sec-tag">Caminhos para o futuro</p>
+  <h2>Soluções para os<br>ODS mais fracos</h2>
+
+  <div class="sol-grade">
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 5 · Igualdade de Gênero</div>
+      <div class="sol-tit">Redes de Proteção e Representação</div>
+      <div class="sol-txt">Implementar Centros de Referência de Atendimento à Mulher (CRAM), campanhas educativas nas escolas sobre igualdade de gênero, políticas de cotas em cargos públicos e incentivos a empresas com equidade salarial.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Curitiba (PR) reduziu casos de violência doméstica com rede integrada de proteção e monitoramento via aplicativo.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 16 · Paz e Justiça</div>
+      <div class="sol-tit">Segurança Comunitária e Transparência</div>
+      <div class="sol-txt">Policiamento comunitário, câmeras inteligentes, ouvidorias municipais fortalecidas, portais de transparência com dados atualizados e Orçamento Participativo para a população.</div>
+      <div class="sol-ref"><strong>Referência:</strong> Niterói (RJ) usa vigilância preditiva e ações sociais integradas, sendo uma das cidades mais seguras do Brasil no IDSC.</div>
+    </div>
+
+    <div class="sol-card">
+      
+      <div class="sol-tag">ODS 10 · Redução das Desigualdades</div>
+      <div class="sol-tit">Políticas de Renda e Inclusão Social</div>
+      <div class="sol-txt">Ampliar transferência de renda, investir em habitação social central, garantir transporte público de qualidade, criar zonas de economia solidária e fortalecer microcrédito para empreendedores vulneráveis.</div>
+      <div class="sol-ref"><strong>Referência:</strong> São Carlos (SP) criou programas de inclusão produtiva vinculados à universidade, reduzindo o Gini com empregos qualificados.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<section class="secao" id="comparacao">
+  <p class="sec-tag">Análise regional</p>
+  <h2>Tabela de comparações</h2>
+
+  <div class="tab-wrap">
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>Cidade</th>
+          <th>Pontuação</th>
+          <th>Ranking SP</th>
+          <th>Nível</th>
+          <th>Pontos Fortes</th>
+          <th>Pontos Fracos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Americana</td>
+          <td><span class="b-alto">61,64</span></td>
+          <td>38º / 645</td>
+          <td><span class="b-alto">Alto</span></td>
+          <td>Energia, Indústria, Água</td>
+          <td>Gênero, Paz, Desigualdade</td>
+        </tr>
+        <tr>
+          <td>Sta. Bárbara d'Oeste</td>
+          <td><span class="b-medio">56,68</td>
+          <td>294º / 645</td>
+          <td><span class="b-medio">Médio</span></td>
+          <td>Educação, Saneamento</td>
+          <td>Energia, Inovação</td>
+        </tr>
+        <tr>
+          <td>Nova Odessa</td>
+          <td>~54</td>
+          <td>Médio-Alto</td>
+          <td><span class="b-medio">Médio</span></td>
+          <td>Saúde, Infraestrutura</td>
+          <td>Desigualdade, Gênero</td>
+        </tr>
+        <tr>
+          <td>Sumaré</td>
+          <td>~52</td>
+          <td>Médio</td>
+          <td><span class="b-medio">Médio</span></td>
+          <td>Indústria, Emprego</td>
+          <td>Paz, Saneamento, Habitação</td>
+        </tr>
+        <tr>
+          <td>Piracicaba</td>
+          <td><span class="b-alto">62,13</td>
+          <td>27º / 645</td>
+          <td><span class="b-alto">Alto</span></td>
+          <td>Educação (USP), Inovação</td>
+          <td>Desigualdade, Violência</td>
+        </tr>
+        <tr>
+          <td>Média Brasil</td>
+          <td>~43</td>
+          <td>—</td>
+          <td><span class="b-medio">Baixo-Médio</span></td>
+          <td>—</td>
+          <td>Desigualdade, Saneamento</td>
+        </tr>
+        <tr>
+          <td>Média SP (Estado)</td>
+          <td>~52</td>
+          <td>—</td>
+          <td><span class="b-medio">Médio</span></td>
+          <td>Educação, Energia</td>
+          <td>Desigualdade, Violência</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="analise">
+    <strong class="destaq">💡 Análise:</strong> Americana supera a média nacional (~43) e estadual (~52), sendo uma das cidades mais sustentáveis de São Paulo. Piracicaba é sua principal concorrente regional. O principal desafio compartilhado pela região é a <strong>redução das desigualdades</strong> e o <strong>combate à violência de gênero</strong> — problemas estruturais que ultrapassam as fronteiras municipais.
+  </div>
+</section>
+
+<div class="divisor"></div>
+
+<footer class="rodape">
+  <p style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.1em;color:#00e5ff;margin-bottom:0.5rem;">Agenda 2030 · IDSC-BR · Americana</p>
+  <p>Trabalho Escolar · Grupo:<br> Lucas Trivelati Severino<br>Daniel Oliveira da Silva e <br>Nicolas Campelo Maschietto</p>
+  <p style="margin-top:0.5rem;">Fontes: <a href="https://idsc.cidadessustentaveis.org.br" target="_blank">IDSC-BR / Instituto Cidades Sustentáveis</a> · ONU · IBGE · Inep · DataSUS</p>
+
+</footer>
+
+</body>
+</html>
